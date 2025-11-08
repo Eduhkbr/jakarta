@@ -72,6 +72,8 @@ public class TransacaoDistribuidaService implements ITransacaoDistribuidaService
             produto.setEstoque(produto.getEstoque() - quantidade);
             produtoRepository.save(produto);
 
+            Long teste = Long.valueOf("T");
+
             System.out.println("[JTA] Estoque atualizado para: " + produto.getEstoque());
             System.out.println("[JTA] [Fase 1] BANCO atualizado com sucesso!");
 

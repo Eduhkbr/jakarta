@@ -16,6 +16,10 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @Startup: Container cria o bean na inicializacao do servidor
  */
 @Singleton
+/*@Stateless
+@RequestScoped
+@SessionScoped
+@ApplicationScoped*/
 @Startup
 public class ConfiguracaoSingletonEJB {
 

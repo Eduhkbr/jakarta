@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Path("/jaxrs/produtos")
+@Path("/produtos")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class ProdutoResource {
@@ -112,4 +112,3 @@ public class ProdutoResource {
         return "Hello from JAX-RS! Exemplo de API REST usando Jakarta RESTful Web Services.";
     }
 }
-

@@ -3,7 +3,6 @@ package org.eduhkbr.servidoresapp.ejb;
 import jakarta.ejb.Stateless;
 import org.eduhkbr.servidoresapp.jpa.Produto;
 import org.eduhkbr.servidoresapp.jpa.ProdutoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 

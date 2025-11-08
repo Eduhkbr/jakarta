@@ -28,7 +28,7 @@ public class CarrinhoComprasBean implements Serializable {
     private Double valorTotal;
 
     // Lista de itens no carrinho
-    private List<Item> itens;
+    private List<ItemCarrinho.Item> itens;
 
     public CarrinhoComprasBean() {
         System.out.println("[CDI] Criando CarrinhoComprasBean (Request Scoped)");
@@ -43,7 +43,7 @@ public class CarrinhoComprasBean implements Serializable {
      */
     public void adicionarItem(String produto, Double preco) {
         System.out.println("[CDI] Adicionando: " + produto + " - R$ " + preco);
-        Item item = new Item(produto, preco);
+        ItemCarrinho.Item item = new ItemCarrinho.Item(produto, preco);
         itens.add(item);
         quantidadeItens++;
         valorTotal += preco;
@@ -55,9 +55,9 @@ public class CarrinhoComprasBean implements Serializable {
     public void removerItem(Double preco) {
         if (quantidadeItens > 0 && preco != null) {
             System.out.println("[CDI] Removendo item - R$ " + preco);
-            Iterator<Item> it = itens.iterator();
+            Iterator<ItemCarrinho.Item> it = itens.iterator();
             while (it.hasNext()) {
-                Item item = it.next();
+                ItemCarrinho.Item item = it.next();
                 if (item.getPreco().equals(preco)) {
                     it.remove();
                     quantidadeItens--;
@@ -75,7 +75,7 @@ public class CarrinhoComprasBean implements Serializable {
      */
     public void removerPorIndice(int index) {
         if (index >= 0 && index < itens.size()) {
-            Item item = itens.remove(index);
+            ItemCarrinho.Item item = itens.remove(index);
             System.out.println("[CDI] Removendo item por indice: " + index + " -> " + item);
             quantidadeItens = Math.max(0, quantidadeItens - 1);
             if (item.getPreco() != null) {
@@ -93,24 +93,6 @@ public class CarrinhoComprasBean implements Serializable {
         itens.clear();
     }
 
-    // Getters
-
-    public Long getCarrinhoId() {
-        return carrinhoId;
-    }
-
-    public Integer getQuantidadeItens() {
-        return quantidadeItens;
-    }
-
-    public Double getValorTotal() {
-        return valorTotal;
-    }
-
-    public List<Item> getItens() {
-        return itens;
-    }
-
     @Override
     public String toString() {
         return "CarrinhoComprasBean{" +
@@ -121,41 +103,4 @@ public class CarrinhoComprasBean implements Serializable {
                 '}';
     }
 
-    // Classe interna representando um item no carrinho
-    public static class Item implements Serializable {
-        private String produto;
-        private Double preco;
-
-        public Item() {
-        }
-
-        public Item(String produto, Double preco) {
-            this.produto = produto;
-            this.preco = preco;
-        }
-
-        public String getProduto() {
-            return produto;
-        }
-
-        public void setProduto(String produto) {
-            this.produto = produto;
-        }
-
-        public Double getPreco() {
-            return preco;
-        }
-
-        public void setPreco(Double preco) {
-            this.preco = preco;
-        }
-
-        @Override
-        public String toString() {
-            return "Item{" +
-                    "produto='" + produto + '\'' +
-                    ", preco=" + preco +
-                    '}';
-        }
-    }
 }
